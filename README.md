@@ -54,6 +54,22 @@ All credentials are placeholders — set your own before flashing/running:
 - **ThingsBoard:** `TOKEN` → `YOUR_ACCESS_TOKEN` (your device's access token from ThingsBoard)
 - Point the host/broker address at your own ThingsBoard instance.
 
+### Keeping credentials out of git
+
+Don't hard-code real values into the sketches. Instead:
+
+```sh
+cp secrets.example.h secrets.h   # then edit secrets.h with your own values
+```
+
+`secrets.h` is already listed in [`.gitignore`](.gitignore), so it won't be committed.
+In a sketch, `#include "secrets.h"` and use the macros (`WIFI_SSID`, `WIFI_PASSWORD`,
+`THINGSBOARD_HOST`, `THINGSBOARD_TOKEN`) in place of the inline `YOUR_...` placeholders.
+
+> ⚠️ If a credential is ever committed by mistake, treat it as compromised and rotate it
+> (change the Wi-Fi password / regenerate the ThingsBoard token) — removing it from history
+> is not enough on its own.
+
 ---
 
 <sub>A small reusable ESP → ThingsBoard template — built on an ESP8266 (ESP-201), easily ported to ESP32.</sub>

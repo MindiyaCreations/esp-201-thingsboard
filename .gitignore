@@ -1,0 +1,28 @@
+# ---- Secrets: never commit real credentials ----
+# Copy secrets.example.h -> secrets.h and fill in your own values.
+secrets.h
+arduino_secrets.h
+**/secrets.h
+**/arduino_secrets.h
+
+# Local Python config with real hosts/tokens
+config.local.py
+**/config.local.py
+*.local
+
+# ---- Arduino / build artifacts ----
+build/
+*.hex
+*.bin
+*.elf
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
